@@ -36,6 +36,7 @@ import org.apache.catalina.connector.ClientAbortException;
 import org.apache.catalina.connector.Request;
 import org.apache.catalina.connector.Response;
 import org.apache.catalina.valves.ValveBase;
+import org.apache.coyote.CloseNowException;
 import org.apache.tomcat.util.ExceptionUtils;
 import org.apache.tomcat.util.buf.MessageBytes;
 import org.apache.tomcat.util.log.SystemLogHandler;
@@ -204,6 +205,9 @@ final class StandardWrapperValve
         } catch (ClientAbortException e) {
             throwable = e;
             exception(request, response, e, HttpServletResponse.SC_BAD_REQUEST);
+        } catch (CloseNowException e) {
+            throwable = e;
+            exception(request, response, e);
         } catch (IOException e) {
             container.getLogger().error(sm.getString(
                     "standardWrapper.serviceException", wrapper.getName(),
